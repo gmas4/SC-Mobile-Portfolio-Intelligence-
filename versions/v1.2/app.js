@@ -3,9 +3,9 @@ const params = new URLSearchParams(location.search);
 const currentPersona = ['simon', 'alex', 'sarah'].includes(params.get('persona')) ? params.get('persona') : 'simon';
 
 const personaContext = {
-  simon: { name:'Simon', age:55, label:'Approaching Retirement', situation:['Holds CPF savings, investments and insurance','Seeks a comfortable, independent retirement','Wants to maintain lifestyle, travel and leave a legacy'], triggers:['Approaching retirement or CPF payout','Market volatility affecting assets','Rising healthcare and living costs','Concern about outliving savings'], moment:'Offer a quick retirement-readiness view and options to strengthen future income.' },
-  alex: { name:'Alex', age:35, label:'Established Income Earner', situation:['Stable income with a mortgage and family commitments','Wants to protect finances while building wealth','Seeks financial independence and lifestyle security'], triggers:['Changes in income, debt or dependants','Health events among family or peers','Coverage not reviewed recently'], moment:'Invite a quick check of whether current protection still matches evolving commitments.' },
-  sarah: { name:'Sarah', age:30, label:'Expecting New Dependant', situation:['Dual income with competing priorities','Wants to fund education without affecting retirement','Seeks long-term family security and opportunity'], triggers:['Arrival of a new child','Rising childcare and education costs','Home purchase or career change'], moment:'Help explore how new family priorities may shape protection and education planning.' }
+  simon: { name:'Simon', age:55, label:'Approaching Retirement', situation:['Thinking about the income and lifestyle he wants in retirement','Has savings, investments and protection to consider together','Wants flexibility to keep the plans that matter to him'], triggers:['Retirement or CPF payout approaching','Changes in savings or investment values','Questions about future income or healthcare costs'], moment:'Explore how the resources currently included may fit with the retirement Simon has in mind.' },
+  alex: { name:'Alex', age:35, label:'Established Income Earner', situation:['Managing a mortgage and household commitments','Balancing family security with other financial goals','Wants to understand how a change in income could affect the household'], triggers:['A change in income, mortgage or household responsibilities','A new family commitment','Time to revisit what information is included'], moment:'Invite Alex to explore the household picture, check what is included and decide whether anything needs a closer look.' },
+  sarah: { name:'Sarah', age:30, label:'Expecting New Dependant', situation:['Thinking about a child’s education and future opportunities','Balancing family priorities with protection and her own long-term plans','Wants to decide what matters most, at her own pace'], triggers:['Welcoming a child or growing the family','Thinking about future education costs','Revisiting savings, protection or longer-term plans'], moment:'Explore how a child’s education goal might fit alongside the other priorities that matter to Sarah.' }
 };
 
 const personaPopover = document.querySelector('#persona-popover');
@@ -108,7 +108,7 @@ function showPersonaPopover(link) {
   if (!context || !personaPopover) return;
   clearTimeout(personaPopoverTimer);
   activePersonaLink = link;
-  personaPopover.innerHTML = `<div class="persona-popover-head"><span class="persona-photo persona-photo-${link.dataset.persona}" role="img" aria-label="${context.name} portrait"></span><div><strong class="persona-popover-name">${context.name}, ${context.age}</strong><span class="persona-popover-label">${context.label}</span></div></div><section><b>Financial Situation &amp; Goal</b><ul>${context.situation.map(item => `<li>${item}</li>`).join('')}</ul></section><section><b>Potential Triggers</b><ul>${context.triggers.map(item => `<li>${item}</li>`).join('')}</ul></section><section class="persona-advisory"><b>Advisory Moment</b><p>${context.moment}</p></section>`;
+  personaPopover.innerHTML = `<div class="persona-popover-head"><span class="persona-photo persona-photo-${link.dataset.persona}" role="img" aria-label="${context.name} portrait"></span><div><strong class="persona-popover-name">${context.name}, ${context.age}</strong><span class="persona-popover-label">${context.label}</span></div></div><section><b>What matters to them</b><ul>${context.situation.map(item => `<li>${item}</li>`).join('')}</ul></section><section><b>Possible moments</b><ul>${context.triggers.map(item => `<li>${item}</li>`).join('')}</ul></section><section class="persona-advisory"><b>A possible conversation</b><p>${context.moment}</p></section>`;
   const bounds = link.getBoundingClientRect();
   personaPopover.classList.add('is-visible');
   personaPopover.setAttribute('aria-hidden', 'false');
@@ -192,9 +192,9 @@ document.addEventListener('keydown', event => {
 
 const people = {
   simon: {
-    name: 'Simon', initials: 'S', title: 'Your retirement outlook', needTitle: 'Will your income support the retirement you want?', icon: '◔',
-    nudge: 'Take a quick look at how your savings, investments and protection could support the retirement you have in mind.',
-    summary: 'You are approaching retirement. A short review now can help you understand what may affect your future monthly income.',
+    name: 'Simon', initials: 'S', title: 'Your retirement outlook', needTitle: 'How might your savings support the retirement you have in mind?', icon: '◔',
+    nudge: 'Explore how the savings, investments and protection in this view may fit with the retirement you have in mind.',
+    summary: 'As retirement gets closer, you may be thinking about the income you will need and the plans you want to keep. Explore the assumptions in this view and decide what, if anything, you would like to review.',
     signals: ['Your selected scenario spans 20 years of retirement.', 'Known CPF, investments and insurance have been included in this illustrative view.', 'Your assumed monthly lifestyle income is higher than the forecast retirement income.'],
     fields: [
       { key:'desired', label:'Desired monthly retirement income', min:4000, max:10000, step:500, prefix:'S$', value:7000 },
@@ -221,9 +221,9 @@ const people = {
     }
   },
   alex: {
-    name: 'Alex', initials: 'A', title: 'Your family protection review', needTitle: 'Could your household manage an income interruption?', icon: '✚',
-    nudge: 'Based on your income, mortgage, dependants and cover we currently know about, a serious illness could leave an illustrative S$270k household funding gap.',
-    summary: 'Your commitments have changed. Explore what an interruption to income could mean for your household finances.',
+    name: 'Alex', initials: 'A', title: 'Your family protection review', needTitle: 'If your income changed, how might that affect your household?', icon: '✚',
+    nudge: 'Explore how a change in income could affect your mortgage and other household commitments, using the information currently included in this view.',
+    summary: 'A change in income can affect how you manage the mortgage and other household commitments. You can explore your current picture, check what is included, and decide whether you would like to review anything further.',
     signals: ['A mortgage and family commitments are visible in this illustrative customer profile.', 'The household funding horizon uses five years of essential costs.', 'Known protection is lower than the calculated support, debt and recovery scenario.'],
     fields: [
       { key:'costs', label:'Essential monthly household costs', min:3000, max:10000, step:500, prefix:'S$', value:6400 },
@@ -251,8 +251,8 @@ const people = {
   },
   sarah: {
     name: 'Sarah', initials: 'S', title: 'Your family goal outlook', needTitle: 'How could you prepare for your child’s education goal?', icon: '♡',
-    nudge: 'Based on a new dependant and the education savings we currently know about, this illustrative scenario shows a future education funding gap of S$34k.',
-    summary: 'A new family priority can change how you balance education, protection and your own long-term goals.',
+    nudge: 'Explore how the education goal and savings included in this view could fit alongside the other priorities that matter to your family.',
+    summary: 'A new family priority can change how you balance education, protection and your own long-term goals. Explore what is included and choose whether you would like to look at anything more closely.',
     signals: ['A new dependant has been included in this synthetic scenario.', 'An education objective and current savings have been added to the family view.', 'Future planned savings do not fully meet the illustrative education target.'],
     fields: [
       { key:'goal', label:'Future education goal', min:60000, max:220000, step:5000, prefix:'S$', value:120000 },
@@ -288,16 +288,16 @@ const financialPictures = {
     { icon:'invest', label:'Savings & investments', summary:'SCB balances and known retirement assets included', detail:'Balances currently visible to SCB and the retirement assets used in this scenario are included.' }
   ],
   alex: [
-    { icon:'home', label:'Mortgage with SCB', summary:'S$180,000 illustrative outstanding balance', detail:'The lending relationship and balance used in this scenario are visible to SCB. Check the scenario if this has changed.' },
-    { icon:'family', label:'Family commitments', summary:'Household profile and dependants declared', detail:'Family and household commitments you have chosen to share are included in this illustrative profile.' },
-    { icon:'insurance', label:'Existing protection', summary:'S$324,000 recognised in this scenario', detail:'Protection visible through SCB or partners is included. Policies held elsewhere may not be visible.' },
+    { icon:'home', label:'Mortgage with SCB', summary:'Balance shown: S$180,000 · illustrative', detail:'This illustrative balance is based on the mortgage information included in this view. Check or update it if it has changed.' },
+    { icon:'family', label:'Family commitments', summary:'Household and dependants you have shared', detail:'Family and household commitments you have chosen to share are included in this illustrative profile.' },
+    { icon:'insurance', label:'Existing protection', summary:'S$324,000 of cover included in this scenario', detail:'Protection visible through SCB or partners is included. Policies held elsewhere may not be visible.' },
     { icon:'invest', label:'Savings & investments', summary:'SCB accounts and balances currently visible', detail:'This view includes accounts and balances currently visible to SCB, but may not include assets held elsewhere.' }
   ],
   sarah: [
     { icon:'home', label:'Mortgage with SCB', summary:'No current SCB mortgage balance visible', detail:'No active SCB mortgage is included in this illustrative profile. Lending held elsewhere may not be visible here.' },
     { icon:'family', label:'Family commitments', summary:'New dependant and education goal declared', detail:'The new dependant and education priority you have chosen to share are included in this scenario.' },
     { icon:'insurance', label:'Existing protection', summary:'Health and selected policies visible', detail:'Some protection held through SCB or partners is visible. Cover held elsewhere may not be included.' },
-    { icon:'invest', label:'Savings & investments', summary:'S$46,000 education savings used in this scenario', detail:'The S$46,000 education funds used in this scenario are illustrative. Other SCB balances and assets may not be included.' }
+    { icon:'invest', label:'Savings & investments', summary:'S$46,000 of education savings included', detail:'The S$46,000 education funds used in this scenario are illustrative. Other SCB balances and assets may not be included.' }
   ]
 };
 
@@ -459,7 +459,7 @@ function quickActions() { return `<div class="quick-actions-row"><button>${scIco
 function financialPicture() {
   const externalCount = Object.keys(state.confirmedPolicies).length;
   const rows = financialPictures[currentPersona].map(row => row.label === 'Existing protection' && externalCount ? { ...row, summary:`${externalCount} customer-confirmed external policy added`, detail:'This includes policies visible through SCB or partners and external cover you confirmed in this session. Sources remain clearly distinguished.' } : row);
-  return `<section class="financial-picture" aria-labelledby="financial-picture-title"><div class="financial-picture-head"><div><span class="picture-kicker">What SCB currently knows</span><h2 id="financial-picture-title">Your current financial picture</h2></div><span class="picture-status">Illustrative view</span></div><p class="picture-intro">This brings together information visible to SCB and details you have chosen to share. It may not include finances or protection held elsewhere.</p><div class="picture-rows">${rows.map(row => `<details class="picture-row"><summary>${scIcon(row.icon)}<span><strong>${row.label}</strong><small>${row.summary}</small></span><i aria-hidden="true">›</i></summary><p>${row.detail}</p></details>`).join('')}</div><div class="picture-insight">${scIcon('insights')}<p>Based on this picture, there may be value in reviewing <strong>${person.title.toLowerCase()}</strong>. You can validate the assumptions before considering any next step.</p></div></section>`;
+  return `<section class="financial-picture" aria-labelledby="financial-picture-title"><div class="financial-picture-head"><div><span class="picture-kicker">What is included</span><h2 id="financial-picture-title">Your financial picture</h2></div><span class="picture-status">Illustrative scenario</span></div><p class="picture-intro">This view brings together information visible to SCB and details you have shared. It may not include accounts or cover held elsewhere. Check what is included and update anything that has changed.</p><div class="picture-rows">${rows.map(row => `<details class="picture-row"><summary>${scIcon(row.icon)}<span><strong>${row.label}</strong><small>${row.summary}</small></span><i aria-hidden="true">›</i></summary><p>${row.detail}</p></details>`).join('')}</div><div class="picture-insight">${scIcon('insights')}<p>Review what is included, update changed details, or add cover held elsewhere. Check the assumptions before deciding whether you would like to take a next step.</p></div></section>`;
 }
 
 function portfolioLanding() {
