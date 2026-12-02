@@ -178,3 +178,86 @@ body{background:#f1f1f1}
 .slide-count{color:#444}
 @media(max-width:900px){.capco-lockup{min-width:58px}.capco-lockup>b{font-size:14px}}
 @media(max-width:900px){.cover-portfolio-shot{width:min(390px,90%);max-height:min(43vh,390px)}.cover-portfolio-shot img{max-height:min(40vh,360px)}}
+
+/* Repositioned Portfolio Intelligence story. */
+.cover-proposition{margin:0 0 25px;color:#d8d8d8;font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:20px;font-style:italic}
+.three-cards,.foundation-grid,.three-reasons,.experiment-grid,.validate-grid,.ask-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:30px 0}
+.three-cards article,.foundation-grid article,.three-reasons article,.experiment-grid article,.validate-grid article,.ask-grid article{display:flex;flex-direction:column;gap:10px;padding:20px;border:1px solid #d7d7d7;background:#fff}
+.three-cards b,.foundation-grid b{font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:21px;font-weight:500}
+.three-cards p{margin:0;color:#666;font-size:14px}
+.question-panel{margin:9px 0 22px;padding:26px 30px;border-left:3px solid #111;background:#f4f4f4}
+.question-panel>span,.candidate-label{font-size:10px;font-weight:800;letter-spacing:.14em}
+.question-panel blockquote{max-width:840px;margin:12px 0;color:#111;font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:clamp(22px,2.6vw,34px);line-height:1.15}
+.question-panel p{margin:0;color:#555;font-size:15px;font-style:italic}
+.foundation-grid{grid-template-columns:repeat(4,minmax(0,1fr));margin:25px 0 20px}
+.foundation-grid article{min-height:140px;padding:18px}
+.foundation-grid i,.ask-grid i{font-style:normal;font-size:11px;color:#777}
+.foundation-grid span,.ask-grid span{color:#666;font-size:12px;line-height:1.45}
+.foundation-notes{display:flex;justify-content:space-between;gap:18px;padding:18px 20px;background:#f1f1f1}
+.foundation-notes p{margin:0;color:#333;font-size:14px}
+.progress-story{display:grid;grid-template-columns:minmax(0,1fr) minmax(320px,.95fr);gap:28px;align-items:center;margin:22px 0 15px}
+.progress-story figure,.mortgage-focus figure{margin:0;min-width:0}
+.progress-story figure img,.mortgage-focus figure img{display:block;width:100%;height:min(46vh,440px);object-fit:contain;object-position:center;border:1px solid #ddd;background:#f5f5f5}
+.progress-story figcaption,.mortgage-focus figcaption{padding-top:7px;color:#666;font-size:10px;letter-spacing:.04em}
+.progress-list{display:grid;gap:0}
+.progress-list article{display:grid;grid-template-columns:110px 1fr;gap:13px;padding:13px 0;border-bottom:1px solid #ddd}
+.progress-list b,.three-reasons b,.experiment-grid b,.validate-grid b{font-size:10px;letter-spacing:.1em}
+.progress-list span,.three-reasons span,.experiment-grid span,.validate-grid span{color:#555;font-size:13px;line-height:1.45}
+.prototype-boundary{margin-top:auto}
+.trust-flow,.commercial-flow{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:60px 0 44px;padding:22px;border-top:1px solid #bbb;border-bottom:1px solid #bbb}
+.trust-flow span,.commercial-flow span{color:#222;font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:clamp(14px,1.5vw,21px);text-align:center}
+.trust-flow i,.commercial-flow i{flex:0 0 auto;color:#777;font-style:normal}
+.boundary-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.boundary-grid article{display:grid;gap:9px;padding:18px;background:#f3f3f3}
+.boundary-grid b{font-size:10px;letter-spacing:.1em}.boundary-grid span{font-size:14px;color:#444}
+.small-note{margin:23px 0 0;color:#555;font-size:13px}
+.mortgage-focus{display:grid;grid-template-columns:minmax(220px,.65fr) 1.35fr;gap:28px;align-items:center;margin:19px 0}
+.mortgage-focus figure img{height:min(32vh,290px);object-position:top center}
+.candidate-label{color:#666}
+.mortgage-focus blockquote{margin:14px 0 22px;font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:clamp(22px,2.6vw,34px);line-height:1.12}
+.logic-line{padding-top:14px;border-top:1px solid #bbb;color:#444;font-size:12px;line-height:1.7}
+.logic-line i{padding:0 5px;color:#888;font-style:normal}
+.three-reasons{margin:16px 0 10px}
+.three-reasons article{padding:14px 16px;gap:7px}
+.future-examples{color:#555;font-size:12px}.future-examples span{margin-left:18px}
+.thin-flow{display:grid;grid-template-columns:1fr 20px 1.5fr 20px 1.25fr 20px 1.05fr 20px 1fr;align-items:stretch;gap:6px;margin:34px 0 30px}
+.thin-flow article{display:flex;flex-direction:column;gap:10px;padding:15px 12px;border:1px solid #d4d4d4;background:#fff}
+.thin-flow article>b{font-size:9px;letter-spacing:.08em}.thin-flow article>span{color:#555;font-size:11px;line-height:1.5}.thin-flow>i{align-self:center;color:#777;font-style:normal;text-align:center}
+.subhead{margin:18px 0 13px;font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:22px;font-weight:500}
+.prove-list{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prove-list span{padding:13px 14px;background:#f1f1f1;color:#444;font-size:12px;line-height:1.4}
+.data-table{width:100%;margin:27px 0 12px;border-collapse:collapse;font-size:13px}
+.data-table th{padding:12px 14px;background:#111;color:#fff;text-align:left;font-size:10px;letter-spacing:.08em;text-transform:uppercase}
+.data-table td{padding:11px 14px;border-bottom:1px solid #ddd;color:#333;line-height:1.35}
+.data-table td:last-child{font-size:11px;color:#666;white-space:nowrap}
+.catalogue-note{margin:12px 0 16px;color:#333;font-size:13px}
+.architecture{display:grid;grid-template-columns:repeat(3,1fr);gap:8px 12px;margin:19px auto 10px;max-width:1000px}
+.architecture>article{display:flex;flex-direction:column;gap:7px;min-height:87px;padding:13px 15px;border:1px solid #ccc;background:#f7f7f7}
+.architecture>article b,.arch-layer b{font-size:9px;letter-spacing:.09em}
+.architecture>article span,.arch-layer span{color:#555;font-size:11px;line-height:1.35}
+.arch-down{grid-column:1/-1;text-align:center;color:#555;line-height:12px}
+.arch-layer{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:18px;padding:11px 14px;border:1px solid #bbb;background:#fff;text-align:center}
+.arch-layer b{min-width:230px}.arch-final{background:#111;color:#fff}.arch-final b{color:#fff}.architecture-foot{text-align:center;color:#555;font-size:10px;letter-spacing:.06em}
+.experiment-grid{margin:27px 0 18px}
+.experiment-grid article{min-height:120px}
+.experiment-details{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:10px 0 20px}
+.experiment-details p{display:grid;gap:6px;margin:0;padding:13px 14px;border-left:2px solid #888;background:#f4f4f4}
+.experiment-details b{font-size:11px}.experiment-details span{color:#555;font-size:12px;line-height:1.35}
+.commercial-flow{flex-wrap:wrap;margin:25px 0 20px;padding:14px 10px}
+.commercial-flow span{flex:1 1 90px;font-family:Arial,Helvetica,sans-serif;font-size:11px;font-weight:700;line-height:1.4}
+.commercial-flow span:last-child{flex-grow:1.5}
+.commercial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+.commercial-grid article{display:grid;gap:10px;padding:16px;background:#f2f2f2}
+.commercial-grid b{font-size:10px;letter-spacing:.1em}.commercial-grid span{color:#444;font-size:12px;line-height:1.6}
+.commercial-callout{margin-top:19px;padding:18px 20px;border-left:3px solid #111;background:#f5f5f5;font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:clamp(18px,2vw,25px);line-height:1.2}
+.validate-grid{margin:32px 0}
+.validate-grid article{min-height:240px}
+.validate-grid span{font-size:14px;line-height:1.9}
+.validation-ask{margin-top:auto;padding:22px 24px;background:#111;color:#fff;font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:22px;text-align:center}
+.ask-grid article{min-height:165px}
+.ask-grid b{font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:19px;font-weight:500}
+.closing-line{display:flex;align-items:center;gap:18px;margin:30px 0 12px;color:#222;text-align:center}
+.closing-line span{height:1px;flex:1;background:#aaa}.closing-line b{font-family:"New Baskerville",Baskerville,Georgia,serif;font-size:19px;font-weight:500}
+.final-prototype-link{align-self:center;display:inline-flex;padding:12px 16px;color:white;text-decoration:none;font-size:12px}
+@media(max-width:850px){.progress-story{grid-template-columns:1fr 1fr;gap:18px}.thin-flow{grid-template-columns:1fr;gap:7px}.thin-flow>i{transform:rotate(90deg)}.architecture>article{min-height:105px}.commercial-flow i{display:none}}
+@media(max-width:650px){.three-cards,.foundation-grid,.three-reasons,.experiment-grid,.validate-grid,.ask-grid,.commercial-grid,.experiment-details,.prove-list{grid-template-columns:1fr}.three-cards,.foundation-grid,.three-reasons,.experiment-grid,.validate-grid,.ask-grid{gap:8px;margin:16px 0}.three-cards article,.foundation-grid article,.three-reasons article,.experiment-grid article,.validate-grid article,.ask-grid article{padding:13px}.foundation-grid article{min-height:0}.foundation-notes{flex-direction:column;padding:13px}.progress-story,.mortgage-focus{grid-template-columns:1fr;gap:16px}.progress-story figure img{height:250px}.progress-list article{grid-template-columns:90px 1fr;padding:9px 0}.trust-flow{flex-wrap:wrap;justify-content:center;margin:25px 0;padding:13px}.trust-flow span{font-size:14px}.trust-flow i{font-size:11px}.boundary-grid{grid-template-columns:1fr;gap:7px}.boundary-grid article{padding:12px}.mortgage-focus figure img{height:220px}.logic-line{font-size:11px}.data-table{font-size:10px}.data-table th,.data-table td{padding:8px 6px}.data-table td:last-child{white-space:normal}.architecture{grid-template-columns:1fr}.architecture>article{min-height:0}.arch-layer{flex-direction:column;gap:4px}.arch-layer b{min-width:0}.validate-grid article{min-height:0}.validation-ask{padding:15px;font-size:18px}.closing-line{gap:9px;margin:21px 0}.closing-line b{font-size:16px}.cover-proposition{font-size:17px}}
